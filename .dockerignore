@@ -1,0 +1,22 @@
+# Git & local secrets
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+
+# Node / Vite dev & build artifacts (vendor assets are built inside Docker builder stage)
+node_modules/
+dist/
+build/
+coverage/
+bun.lock
+
+# Uploaded evidence files (never bake user uploads into image)
+storage/evidence/*
+!storage/evidence/.gitkeep
+
+# Tests & local logs
+tests/
+*.log
+.DS_Store

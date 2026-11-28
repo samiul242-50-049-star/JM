@@ -1,0 +1,6 @@
+{
+  "name": "JusticeHammer-BD",
+  "description": "Centralized case reporting and legal assistance platform for Bangladesh built with PostgreSQL 15+ and PHP 8 PDO.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

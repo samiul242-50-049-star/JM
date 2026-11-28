@@ -1,0 +1,506 @@
+/* ============================================================================
+ * File: public/assets/css/app.css
+ * Purpose: Civic-service styling for JusticeHammer-BD (dark navy, warm white,
+ *          teal accents, WCAG AA contrast, tabular numbers, focus rings).
+ * Author: [Your Name / DIU ID]
+ * ============================================================================ */
+
+:root {
+  --jh-navy: #0f1e36;
+  --jh-navy-elevated: #172b4d;
+  --jh-navy-border: rgba(255, 255, 255, 0.12);
+  --jh-warm-bg: #faf9f6;
+  --jh-surface: #ffffff;
+  --jh-surface-subtle: #f3f5f8;
+  --jh-border: #dce2ea;
+  --jh-ink: #101828;
+  --jh-ink-muted: #475467;
+  --jh-teal: #0d7680;
+  --jh-teal-hover: #095c64;
+  --jh-teal-soft: #e6f4f5;
+  --jh-teal-ink: #074f56;
+  --jh-sidebar-width: 264px;
+  --jh-font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --jh-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+html, body {
+  min-height: 100%;
+  background-color: var(--jh-warm-bg);
+  color: var(--jh-ink);
+  font-family: var(--jh-font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible accessible keyboard focus ring */
+:focus-visible {
+  outline: 3px solid rgba(13, 118, 128, 0.55) !important;
+  outline-offset: 2px !important;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-code {
+  font-family: var(--jh-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ----------------------------------------------------------------------------
+ * Shell Layout (Desktop Sidebar + Warm White Workspace)
+ * ---------------------------------------------------------------------------- */
+.jh-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.jh-sidebar {
+  width: var(--jh-sidebar-width);
+  flex-shrink: 0;
+  background-color: var(--jh-navy);
+  color: #f8fafc;
+  border-right: 1px solid var(--jh-navy-border);
+  display: flex;
+  flex-direction: column;
+}
+
+.jh-sidebar-brand {
+  padding: 1.25rem 1.25rem 1rem;
+  border-bottom: 1px solid var(--jh-navy-border);
+}
+
+.jh-brand-wordmark {
+  font-size: 1.075rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  white-space: nowrap;
+}
+
+.jh-brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: var(--jh-teal);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.jh-nav-section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+  padding: 0.875rem 1.25rem 0.375rem;
+}
+
+.jh-sidebar-nav {
+  padding: 0.5rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.jh-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 40px;
+  padding: 0.55rem 0.85rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #d8e1ec;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.jh-nav-link:hover {
+  background-color: var(--jh-navy-elevated);
+  color: #ffffff;
+}
+
+.jh-nav-link.active {
+  background-color: var(--jh-teal);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.jh-sidebar-footer {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--jh-navy-border);
+  font-size: 0.8125rem;
+  color: #cbd5e1;
+}
+
+/* Mobile Offcanvas uses same dark navy theme */
+.jh-offcanvas-navy {
+  background-color: var(--jh-navy);
+  color: #f8fafc;
+  max-width: 290px;
+}
+
+.jh-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.jh-topbar {
+  background-color: var(--jh-surface);
+  border-bottom: 1px solid var(--jh-border);
+  min-height: 64px;
+  padding: 0.625rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.jh-content {
+  flex: 1;
+  padding: 1.5rem 1.25rem 2.5rem;
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+@media (min-width: 992px) {
+  .jh-content {
+    padding: 1.75rem 2rem 3rem;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+ * Cards, Tables & Buttons (Single-Elevation, Clean Hairlines)
+ * ---------------------------------------------------------------------------- */
+.jh-card {
+  background-color: var(--jh-surface);
+  border: 1px solid var(--jh-border);
+  border-radius: 10px;
+}
+
+.jh-card-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--jh-border);
+  background-color: var(--jh-surface);
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+.jh-card-body {
+  padding: 1.25rem;
+}
+
+.jh-kpi-value {
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--jh-navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.jh-kpi-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--jh-ink-muted);
+}
+
+.btn-jh-primary {
+  background-color: var(--jh-teal);
+  border-color: var(--jh-teal);
+  color: #ffffff;
+  font-weight: 600;
+  min-height: 40px;
+  padding: 0.475rem 1rem;
+}
+
+.btn-jh-primary:hover,
+.btn-jh-primary:active {
+  background-color: var(--jh-teal-hover) !important;
+  border-color: var(--jh-teal-hover) !important;
+  color: #ffffff !important;
+}
+
+.btn-jh-navy {
+  background-color: var(--jh-navy);
+  border-color: var(--jh-navy);
+  color: #ffffff;
+  font-weight: 600;
+  min-height: 40px;
+}
+
+.btn-jh-navy:hover,
+.btn-jh-navy:active {
+  background-color: var(--jh-navy-elevated) !important;
+  border-color: var(--jh-navy-elevated) !important;
+  color: #ffffff !important;
+}
+
+.btn-jh-outline {
+  background-color: var(--jh-surface);
+  border: 1px solid var(--jh-border);
+  color: var(--jh-ink);
+  font-weight: 500;
+  min-height: 40px;
+}
+
+.btn-jh-outline:hover {
+  background-color: var(--jh-surface-subtle);
+  border-color: #c2cbd6;
+  color: var(--jh-ink);
+}
+
+/* ----------------------------------------------------------------------------
+ * Accessible Status & Priority Badges (Labeled + Icons + Color Cues)
+ * ---------------------------------------------------------------------------- */
+.jh-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+/* Statuses */
+.jh-status-FILED {
+  background-color: #eef2f6;
+  color: #1e293b;
+  border-color: #cbd5e1;
+}
+
+.jh-status-ASSIGNED {
+  background-color: #e6f4f5;
+  color: #074f56;
+  border-color: #a9d9de;
+}
+
+.jh-status-IN_PROGRESS {
+  background-color: #fff4e5;
+  color: #8a4b00;
+  border-color: #f3ce99;
+}
+
+.jh-status-SOLVED {
+  background-color: #e7f6ec;
+  color: #115e2c;
+  border-color: #a6dfb9;
+}
+
+.jh-status-CLOSED {
+  background-color: #f1f5f9;
+  color: #334155;
+  border-color: #cbd5e1;
+}
+
+/* Priorities */
+.jh-priority-HIGH {
+  background-color: #fdeceb;
+  color: #9f1d1d;
+  border-color: #f5b9b5;
+}
+
+.jh-priority-MEDIUM {
+  background-color: #fff6e0;
+  color: #7c4d00;
+  border-color: #edd08c;
+}
+
+.jh-priority-LOW {
+  background-color: #edf5f7;
+  color: #21515a;
+  border-color: #bad7dd;
+}
+
+/* ----------------------------------------------------------------------------
+ * Tables, Chat, Timeline & Simulation Notice
+ * ---------------------------------------------------------------------------- */
+.jh-table th {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--jh-ink-muted);
+  background-color: var(--jh-surface-subtle);
+  border-bottom: 1px solid var(--jh-border);
+  white-space: nowrap;
+  padding: 0.65rem 0.85rem;
+}
+
+.jh-table td {
+  padding: 0.75rem 0.85rem;
+  vertical-align: middle;
+  border-bottom: 1px solid #edf0f4;
+  font-size: 0.9rem;
+}
+
+.jh-table tbody tr:hover {
+  background-color: #f8fbfb;
+}
+
+.jh-sim-banner {
+  background-color: var(--jh-teal-soft);
+  border: 1px solid #b5dfe3;
+  color: var(--jh-teal-ink);
+  border-radius: 8px;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.85rem;
+}
+
+.jh-timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.jh-timeline-item {
+  display: flex;
+  gap: 0.9rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.jh-timeline-item:last-child {
+  border-bottom: 0;
+}
+
+.jh-timeline-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background-color: var(--jh-surface-subtle);
+  border: 1px solid var(--jh-border);
+  color: var(--jh-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.jh-chat-box {
+  max-height: 360px;
+  overflow-y: auto;
+  background-color: var(--jh-warm-bg);
+  border: 1px solid var(--jh-border);
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.jh-chat-bubble {
+  max-width: 82%;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--jh-border);
+  background-color: var(--jh-surface);
+  font-size: 0.9rem;
+}
+
+.jh-chat-bubble.mine {
+  align-self: flex-end;
+  background-color: var(--jh-teal-soft);
+  border-color: #b5dfe3;
+}
+
+.jh-sql-preview {
+  background-color: #0f172a;
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 1rem;
+  font-family: var(--jh-font-mono);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  overflow-x: auto;
+  margin: 0;
+}
+
+.jh-chart-wrap {
+  position: relative;
+  height: 280px;
+  width: 100%;
+}
+
+.jh-tab-nav .nav-link {
+  color: var(--jh-ink-muted);
+  font-weight: 500;
+  border-radius: 8px;
+  padding: 0.5rem 0.85rem;
+  white-space: nowrap;
+}
+
+.jh-tab-nav .nav-link.active {
+  background-color: var(--jh-navy);
+  color: #ffffff;
+}
+
+.jh-star-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  border: 1px solid var(--jh-border);
+  background-color: var(--jh-surface);
+  color: #94a3b8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  transition: transform 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.jh-star-btn.selected {
+  color: #b45309;
+  background-color: #fff6e0;
+  border-color: #eab308;
+}
+
+.jh-star-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--jh-teal);
+}
+
+.jh-demo-switcher-select {
+  min-height: 38px;
+  border-color: var(--jh-border);
+  font-weight: 600;
+  color: var(--jh-navy);
+  background-color: var(--jh-surface);
+}
+
+@media (max-width: 575.98px) {
+  .jh-topbar {
+    padding: 0.5rem 0.75rem;
+  }
+  .jh-content {
+    padding: 1rem 0.85rem 2rem;
+  }
+}
